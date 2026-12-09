@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo y Recetas | Café Mocca — Pastelería y Bistro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+  <div class="mocca-admin-wrapper">
+    <aside class="offcanvas-lg offcanvas-start mocca-sidebar d-flex flex-column justify-content-between p-3" tabindex="-1" id="sidebarAdmin" aria-labelledby="sidebarAdminLabel">
+      <div>
+        <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom">
+          <a href="../usuarios_vistas/index.html" class="text-decoration-none d-flex align-items-center gap-2">
+            <img src="../img/logo/logo-cafe-mocca.webp" alt="Logo Café Mocca" width="110" height="36" loading="lazy">
+          </a>
+          <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebarAdmin" aria-label="Cerrar menú lateral"></button>
+        </div>
+        <p id="sidebarAdminLabel" class="small texto-suave fw-semibold text-uppercase px-2 mb-2">Panel Administrativo</p>
+
+        <nav aria-label="Menú de administración">
+          <ul class="list-unstyled d-flex flex-column gap-1 mb-0">
+            <li><a href="dashboard.html" class="mocca-side-link"><i class="bi bi-bar-chart-fill" aria-hidden="true"></i>Dashboard</a></li>
+            <li><a href="pedidos.html" class="mocca-side-link"><i class="bi bi-box-seam" aria-hidden="true"></i>Pedidos</a></li>
+            <li><a href="inventario.html" class="mocca-side-link"><i class="bi bi-clipboard-data" aria-hidden="true"></i>Inventario</a></li>
+            <li><a href="sugerencias-ia.html" class="mocca-side-link"><i class="bi bi-stars" aria-hidden="true"></i>Sugerencias IA</a></li>
+            <li><a href="catalogo.html" class="mocca-side-link active" aria-current="page"><i class="bi bi-cup-hot" aria-hidden="true"></i>Catálogo y Recetas</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="mocca-admin-user-box mt-4">
+        <div class="d-flex align-items-center gap-2 mb-1">
+          <i class="bi bi-person-badge fs-5" aria-hidden="true"></i>
+          <strong class="small">Herber (Admin)</strong>
+        </div>
+        <a href="../usuarios_vistas/login.html" class="small text-decoration-none">Cerrar sesión</a>
+      </div>
+    </aside>
+
+    <div class="mocca-admin-main">
+      <header class="mocca-admin-topbar d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn-mocca-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarAdmin" aria-controls="sidebarAdmin" aria-label="Abrir menú administrativo">
+            <i class="bi bi-list fs-5" aria-hidden="true"></i>
+          </button>
+          <div>
+            <h1 class="h4 mb-0">Gestión de Catálogo y Recetas</h1>
+            <p class="small texto-suave mb-0">Configuración de platillos, disponibilidad, alérgenos y costeo de insumos por receta</p>
+          </div>
+        </div>
+        <span class="mocca-badge mocca-badge-ok">Sincronizado con Inventario</span>
+      </header>
+
+      <main class="mocca-admin-content">
+        <!-- Pestañas: 1. Listado y Ficha de Producto | 2. Receta y Costeo -->
+        <ul class="nav nav-tabs mocca-tabs mb-4" id="catalogoAdminTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-productos-btn" data-bs-toggle="tab" data-bs-target="#pane-productos" type="button" role="tab" aria-controls="pane-productos" aria-selected="true">
+              1. Catálogo y Configuración de Producto
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-receta-btn" data-bs-toggle="tab" data-bs-target="#pane-receta" type="button" role="tab" aria-controls="pane-receta" aria-selected="false">
+              2. Receta y Margen de Costos
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content" id="catalogoAdminTabsContent">
+          <!-- PESTAÑA 1: Catálogo y Formulario de Producto -->
+          <div class="tab-pane fade show active" id="pane-productos" role="tabpanel" aria-labelledby="tab-productos-btn" tabindex="0">
+            <div class="row g-4">
+              <!-- Formulario de Producto -->
+              <div class="col-12 col-xl-5">
+                <section class="mocca-kpi-card" aria-labelledby="form-prod-titulo">
+                  <h2 id="form-prod-titulo" class="h5 mb-3">Configurar Producto del Menú</h2>
+                  <form id="form-producto" novalidate>
+                    <input type="hidden" id="cat-producto-id">
+
+                    <div class="mb-3">
+                      <label for="cat-nombre" class="form-label small fw-semibold">Nombre del platillo o pastel</label>
+                      <input type="text" id="cat-nombre" class="form-control" minlength="2" maxlength="150" required>
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="cat-descripcion" class="form-label small fw-semibold">Descripción</label>
+                      <textarea id="cat-descripcion" class="form-control" rows="2" maxlength="500"></textarea>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                      <div class="col-6">
+                        <label for="cat-categoria" class="form-label small fw-semibold">Categoría</label>
+                        <select id="cat-categoria" class="form-select" required>
+                          <option value="">Cargando categorías...</option>
+                        </select>
+                      </div>
+                      <div class="col-6">
+                        <label for="cat-precio" class="form-label small fw-semibold">Precio Base (USD)</label>
+                        <input type="number" id="cat-precio" class="form-control" step="0.01" min="0.01" required>
+                      </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                      <div class="col-7">
+                        <label for="cat-disponibilidad" class="form-label small fw-semibold">Modalidad de Venta</label>
+                        <select id="cat-disponibilidad" class="form-select">
+                          <option value="inmediata" selected>Disponible hoy (Vitrina/Bistro)</option>
+                          <option value="bajo_pedido">Bajo pedido (Con anticipación)</option>
+                        </select>
+                      </div>
+                      <div class="col-5">
+                        <label for="cat-horas" class="form-label small fw-semibold">Horas anticipación</label>
+                        <input type="number" id="cat-horas" class="form-control" value="0" min="0" max="720" disabled>
+                      </div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="cat-imagen" class="form-label small fw-semibold">Imagen (ruta relativa)</label>
+                      <input type="text" id="cat-imagen" class="form-control" maxlength="255" placeholder="img/productos/mi-producto.webp">
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="cat-alergenos" class="form-label small fw-semibold">Alérgenos declarados</label>
+                      <input type="text" id="cat-alergenos" class="form-control" maxlength="255" placeholder="Ej. Gluten, Lácteos, Frutos secos">
+                    </div>
+
+                    <div class="form-check form-switch mb-4">
+                      <input class="form-check-input" type="checkbox" role="switch" id="cat-switch-personalizable">
+                      <label class="form-check-label fw-semibold" for="cat-switch-personalizable">Habilitar interruptor "Personalizable"</label>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                      <button type="submit" id="btn-guardar-producto" class="btn btn-primary flex-grow-1">
+                        <i class="bi bi-floppy me-2" aria-hidden="true"></i>Guardar Producto
+                      </button>
+                      <button type="button" id="btn-cancelar-edicion" class="btn btn-outline-secondary d-none">Cancelar</button>
+                    </div>
+                  </form>
+                </section>
+              </div>
+
+            
+
+              <!-- Tabla del Catálogo -->
+              <div class="col-12 col-xl-7">
+                <section class="mocca-table-card" aria-labelledby="tabla-cat-titulo">
+                  <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+                    <h2 id="tabla-cat-titulo" class="h6 mb-0">Productos Activos en Carta</h2>
+                    <span class="small texto-suave">Precios marcados como ejemplo</span>
+                  </div>
+                  <div class="table-responsive">
+                    <table class="table mocca-table mb-0">
+                      <thead>
+                        <tr>
+                          <th scope="col">ID</th>
+                          <th scope="col">Producto / Alérgenos</th>
+                          <th scope="col">Categoría</th>
+                          <th scope="col">Modalidad</th>
+                          <th scope="col">Precio</th>
+                          <th scope="col">Visibilidad</th>
+                          <th scope="col">Acciones</th>
+                        </tr>
+                      </thead>
+                      <tbody id="admin-catalogo-tbody">
+                        <tr>
+                         <td colspan="7" class="text-center py-4 texto-suave">Cargando catálogo...</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+
+          <!-- PESTAÑA 2: Receta (Filas de Insumo + Cantidad + Unidad + Costo de línea y Margen de solo lectura) -->
+          <div class="tab-pane fade" id="pane-receta" role="tabpanel" aria-labelledby="tab-receta-btn" tabindex="0">
+            <section class="mocca-table-card p-3 p-md-4" aria-labelledby="receta-titulo">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-3 border-bottom">
+                <div>
+                  <h2 id="receta-titulo" class="h5 mb-1">Ficha Técnica de Receta</h2>
+                  <p id="receta-subtitulo" class="small texto-suave mb-0">Selecciona un producto del catálogo para editar su receta.</p>
+                </div>
+                <span class="mocca-badge mocca-badge-info">Cálculo validado por servidor</span>
+              </div>
+
+              <!-- Agregar línea de insumo a la receta -->
+              <div class="row g-3 align-items-end mb-4">
+                <div class="col-12 col-md-6">
+                  <label for="receta-insumo-select" class="form-label small fw-semibold">Seleccionar Insumo o Empaque</label>
+                  <select id="receta-insumo-select" class="form-select" required>
+                    <option value="">Cargando insumos...</option>
+                  </select>
+                </div>
+                <div class="col-6 col-md-3">
+                  <label for="receta-insumo-cant" class="form-label small fw-semibold">Cantidad por receta</label>
+                  <input type="number" id="receta-insumo-cant" class="form-control" step="0.05" min="0.05" value="0.50" required>
+                </div>
+                <div class="col-6 col-md-3">
+                  <button type="button" id="btn-agregar-linea-receta" class="btn-mocca-secondary w-100">
+                    <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>Añadir a Receta
+                  </button>
+                </div>
+              </div>
+
+              <!-- Tabla de Filas de la Receta -->
+              <div class="table-responsive mb-4">
+                <table class="table mocca-table mb-0">
+                  <thead>
+                    <tr>
+                      <th scope="col">Insumo / Materia Prima</th>
+                      <th scope="col">Cantidad</th>
+                      <th scope="col">Unidad</th>
+                      <th scope="col">Costo de la Línea</th>
+                      <th scope="col">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="receta-tbody">
+                    <tr>
+                      <td colspan="5" class="text-center py-3 texto-suave">Selecciona un producto para ver su receta.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Pie de Receta (Solo lectura: Costo por unidad, Precio y Margen %) -->
+              <div class="row g-3 pt-3 border-top">
+                <div class="col-12 col-md-4">
+                  <div class="p-3 rounded-3 border">
+                    <label for="readonly-costo" class="form-label small texto-suave mb-1">Costo por Unidad (Solo lectura)</label>
+                    <input type="text" id="readonly-costo" class="form-control fw-bold" value="—" readonly>
+                  </div>
+                </div>
+                <div class="col-12 col-md-4">
+                  <div class="p-3 rounded-3 border">
+                    <label for="readonly-precio" class="form-label small texto-suave mb-1">Precio de Venta (Solo lectura)</label>
+                    <input type="text" id="readonly-precio" class="form-control fw-bold" value="—" readonly>
+                  </div>
+                </div>
+                <div class="col-12 col-md-4">
+                  <div class="p-3 rounded-3 border">
+                    <label for="readonly-margen" class="form-label small texto-suave mb-1">Margen de Ganancia % (Servidor)</label>
+                    <input type="text" id="readonly-margen" class="form-control fw-bold" value="—" readonly>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="mocca-toast" class="toast align-items-center border-0 mocca-badge-ok" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div id="mocca-toast-msg" class="toast-body">Catálogo actualizado</div>
+        <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar notificación"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/guard.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/adapters.js"></script>
+  <script src="../js/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Mocca — Tu Carrito</title>
+
+    <!-- Bootstrap 5.3 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts Oficiales -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Hojas de estilo del proyecto -->
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+
+    </head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Header / Navbar Oficial Adaptado de Jaime -->
+    <header class="sticky-top bg-white border-bottom shadow-sm py-2">
+        <nav class="navbar navbar-expand-lg container">
+            <a class="navbar-brand font-title fw-bold fs-5 d-flex align-items-center gap-2 mocca-u-b0166e" href="catalogo.html">
+                <img class="mocca-u-48e076" src="../img/logo/logo-cafe-mocca.webp" alt="Café Mocca Logo" width="35" height="35" loading="lazy">
+                <span>Café Mocca</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse order-lg-2" id="menuPrincipal">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1 align-items-lg-center">
+                    <li class="nav-item"><a class="mocca-nav-link nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="mocca-nav-link nav-link" href="catalogo.html">Menú y Catálogo</a></li>
+                    <li class="nav-item"><a class="mocca-nav-link nav-link" href="personalizar.html">Personalizar Pastel</a></li>
+                    <li class="nav-item"><a class="mocca-nav-link nav-link active fw-bold mocca-u-b0166e" aria-current="page" href="carrito.html">🛒 Carrito</a></li>
+                    <li class="nav-item"><a class="mocca-nav-link nav-link" href="seguimiento.html">Seguimiento</a></li>
+                    <li class="nav-item"><a class="mocca-nav-link nav-link" href="nosotros.html">Nosotros</a></li>
+                    <li class="nav-item"><a class="mocca-nav-link nav-link" href="login.html"><i class="bi bi-person me-1" aria-hidden="true"></i>Cuenta</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contenido Principal Carrito -->
+    <main class="container py-4 flex-grow-1">
+        <div class="row mb-3">
+            <div class="col-12">
+                <h1 class="font-title fw-bold fs-4 mb-1 mocca-u-b0166e">Tu Carrito de Compras</h1>
+                <p class="text-muted small">Revisa tus productos seleccionados antes de proceder al pago.</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Lista de Productos en el Carrito -->
+            <div class="col-12 col-lg-8">
+                <div class="mocca-card p-3 p-md-4 shadow-sm">
+                    <div id="cart-items-list" class="vstack gap-3">
+                        <!-- Se llena dinámicamente con JavaScript -->
+                        <div class="text-center py-4 text-muted small">Cargando carrito...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumen y Checkout -->
+            <div class="col-12 col-lg-4">
+                <div class="mocca-card p-4 shadow-sm position-sticky mocca-u-95e44e">
+                    <h2 class="font-title fw-bold fs-6 mb-3 pb-2 border-bottom mocca-u-b0166e">Resumen de la Orden</h2>
+                    
+                    <div class="vstack gap-2 mb-3">
+                        <div class="d-flex justify-content-between small text-muted">
+                            <span>Subtotal</span>
+                            <span id="cart-subtotal">$0.00</span>
+                        </div>
+                        <div class="d-flex justify-content-between small text-muted">
+                            <span>Envío estimado</span>
+                            <span id="cart-envio">-</span>
+                        </div>
+                        <div class="d-flex justify-content-between font-title fw-bold fs-5 pt-2 border-top mocca-u-b0166e">
+                            <span>Total</span>
+                            <span id="cart-total">$0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <a href="checkout.html" id="btn-proceed-checkout" class="btn btn-mocca-primary fw-bold py-2 text-center text-decoration-none">
+                            Proceder al Pago
+                        </a>
+                        <button id="btn-clear-cart" class="btn btn-outline-danger btn-sm rounded-pill border-0 text-muted small py-1">
+                            Vaciar Carrito
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-3 text-center bg-white border-top mt-auto">
+        <div class="container">
+            <p class="small text-muted mb-0">&copy; 2026 Café Mocca. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Script personalizado para manejar el carrito -->
+     <script src="../js/config.js"></script>
+     <script src="../js/api.js"></script>
+     <script src="../js/carrito.js"></script>
+<script>
+    function esc(valor) {
+        return String(valor ?? "").replace(/[&<>"']/g, (c) => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[c]));
+    }
+
+    function fechaPers(iso) {
+        if (!iso) return "";
+        const fecha = new Date(`${iso}T12:00:00`);
+        if (Number.isNaN(fecha.getTime())) return "";
+        return fecha.toLocaleDateString("es-SV", { day: "numeric", month: "short" });
+    }
+    let costoEnvioDomicilio = null;
+
+    async function cargarCostoEnvio() {
+        try {
+            const datos = await apiFetch('/configuracion/costo-envio');
+            const valor = Number(datos.costo_envio_domicilio);
+            costoEnvioDomicilio = Number.isFinite(valor) ? valor : null;
+        } catch {
+            costoEnvioDomicilio = null;
+        }
+    }
+
+    function renderCart() {
+        const contenedor = document.getElementById('cart-items-list');
+        const boton = document.getElementById('btn-proceed-checkout');
+        const items = Carrito.leer();
+
+        if (items.length === 0) {
+            contenedor.innerHTML = `
+                <div class="text-center py-5 text-muted">
+                    <p class="fs-5 mb-2">🛒 Tu carrito está vacío</p>
+                    <a href="catalogo.html" class="btn btn-mocca-secondary btn-sm px-4">Explorar Menú</a>
+                </div>`;
+            document.getElementById('cart-subtotal').textContent = '$0.00';
+            document.getElementById('cart-envio').textContent = '-';
+            document.getElementById('cart-total').textContent = '$0.00';
+            boton.classList.add('disabled');
+            boton.setAttribute('aria-disabled', 'true');
+            boton.removeAttribute('href');
+            return;
+        }
+
+        let subtotal = 0;
+        let html = '';
+
+        items.forEach((item, index) => {
+            const totalItem = Carrito.totalLinea(item);
+            subtotal += totalItem;
+            const img = Carrito.resolverRuta(item.imagen_url);
+            const p = item.personalizacion;
+            const lineasPers = [];
+            if (p) {
+                const tipo = [p.tamano, p.sabor_relleno].filter(Boolean).join(" · ");
+                if (tipo) lineasPers.push(esc(tipo));
+                if (p.extras) lineasPers.push(`Extras: ${esc(p.extras)}`);
+                if (p.mensaje) lineasPers.push(`Dedicatoria: ${esc(p.mensaje)}`);
+                if (p.notas) lineasPers.push(`Notas: ${esc(p.notas)}`);
+                if (p.fecha_entrega_deseada) lineasPers.push(`Entrega: ${esc(fechaPers(p.fecha_entrega_deseada))}`);
+            }
+            const pers = lineasPers
+                .map((linea) => `<small class="text-muted d-block">${linea}</small>`)
+                .join("");
+
+            html += `
+                <div class="d-flex justify-content-between align-items-center border-bottom pb-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="${esc(img)}" alt="${esc(item.nombre)}" width="60" height="60" class="rounded-3 shadow-sm mocca-u-072bce" loading="lazy">
+                        <div>
+                            <h6 class="mb-1 fw-semibold mocca-u-0ed0a1">${esc(item.nombre)}</h6>
+                            ${pers}
+                            <small class="text-muted">$${item.precio_unitario.toFixed(2)} c/u</small>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="input-group input-group-sm mocca-u-e3d221">
+                            <button class="btn btn-outline-secondary px-2" type="button" onclick="window.cambiarCantidad(${index}, -1)">-</button>
+                            <input type="text" class="form-control text-center bg-white" value="${item.cantidad}" readonly>
+                            <button class="btn btn-outline-secondary px-2" type="button" onclick="window.cambiarCantidad(${index}, 1)">+</button>
+                        </div>
+                        <span class="fw-semibold text-end mocca-u-574f25">$${totalItem.toFixed(2)}</span>
+                        <button class="btn btn-link text-danger p-0 ms-2" onclick="window.eliminarItem(${index})" title="Eliminar">🗑️</button>
+                    </div>
+                </div>`;
+        });
+
+        contenedor.innerHTML = html;
+        const envio = costoEnvioDomicilio ?? 0;
+        document.getElementById('cart-envio').textContent =
+            costoEnvioDomicilio === null ? '—' : `$${envio.toFixed(2)}`;
+        document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+        document.getElementById('cart-total').textContent = `$${(subtotal + envio).toFixed(2)}`;
+        boton.classList.remove('disabled');
+        boton.removeAttribute('aria-disabled');
+        boton.setAttribute('href', 'checkout.html');
+    }
+
+    window.cambiarCantidad = (indice, delta) => {
+        Carrito.cambiarCantidad(indice, delta);
+        renderCart();
+    };
+
+    window.eliminarItem = (indice) => {
+        Carrito.eliminar(indice);
+        renderCart();
+    };
+
+    document.getElementById('btn-clear-cart').addEventListener('click', () => {
+        Carrito.vaciar();
+        renderCart();
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        await cargarCostoEnvio();
+        renderCart();
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Mocca — Seguimiento de Pedido</title>
+
+    <!-- Bootstrap 5.3 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts Oficiales -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Hojas de estilo del proyecto -->
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+
+    </head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Header Navbar Oficial Adaptado de Jaime -->
+    <header class="sticky-top bg-white border-bottom shadow-sm py-2">
+        <nav class="navbar navbar-expand-lg container">
+            <a class="navbar-brand font-title fw-bold fs-5 d-flex align-items-center gap-2 mocca-u-b0166e" href="catalogo.html">
+                <img class="mocca-u-48e076" src="../img/logo/logo-cafe-mocca.webp" alt="Café Mocca Logo" width="35" height="35" loading="lazy">
+                <span>Café Mocca</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse order-lg-2" id="menuPrincipal">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1 align-items-lg-center">
+                    <li class="nav-item"><a class="mocca-nav-link nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="mocca-nav-link nav-link" href="catalogo.html">Menú y Catálogo</a></li>
+                    <li class="nav-item"><a class="mocca-nav-link nav-link" href="personalizar.html">Personalizar Pastel</a></li>
+                    <li class="nav-item"><a class="mocca-nav-link nav-link" href="carrito.html">🛒 Carrito</a></li>
+                    <li class="nav-item"><a class="mocca-nav-link nav-link active fw-bold mocca-u-b0166e" aria-current="page" href="seguimiento.html">Seguimiento</a></li>
+                    <li class="nav-item"><a class="mocca-nav-link nav-link" href="nosotros.html">Nosotros</a></li>
+                    <li class="nav-item"><a class="mocca-nav-link nav-link" href="login.html"><i class="bi bi-person me-1" aria-hidden="true"></i>Cuenta</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="container py-4 flex-grow-1">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-10 col-xl-8">
+                
+                <!-- Encabezado de la Orden -->
+                <div class="mocca-card p-3 mb-3 shadow-sm">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <div>
+                            <span id="order-status-badge" class="badge px-2 py-1 rounded-pill fw-semibold mb-1 mocca-u-778e1b" aria-live="polite">
+                                Orden Confirmada
+                            </span>
+                            <h1 class="font-title fw-bold fs-5 mb-0 mocca-u-b0166e">Pedido #MOC-84920</h1>
+                            <p class="text-muted small mb-0 mocca-u-fb2a71">20 Oct 2026 — Entrega estimada: 30-45 min</p>
+                        </div>
+                        <div>
+                            <button type="button" id="btn-actualizar-seguimiento" class="btn btn-outline-secondary rounded-pill px-3 py-1 btn-sm fw-semibold">
+                                🔄 Actualizar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="seguimiento-alerta" class="alert alert-warning d-none mb-3" role="alert"></div>
+
+                <!-- Banner Alerta de Cancelado (Oculto por defecto) -->
+                <div id="cancelled-banner" class="card-cancelled-alert mb-3 d-none shadow-sm">
+                    <strong>⚠️ Pedido Cancelado:</strong> Tu orden ha sido cancelada por el establecimiento o a solicitud del cliente. Si realizaste una transferencia, contáctanos a soporte.
+                </div>
+
+                <!-- Línea de Tiempo / Stepper -->
+                <div id="stepper-container-card" class="mocca-card p-3 mb-3 shadow-sm">
+                    <h2 class="font-title fw-bold fs-6 mb-3 mocca-u-b0166e">Estado en Tiempo Real</h2>
+
+                    <div class="step-container py-1">
+                        <div class="step-progress-line"></div>
+                        <div class="step-progress-fill" id="progress-fill"></div>
+
+                        <div class="step-item completed">
+                            <div class="step-icon-box">✓</div>
+                            <span class="d-block fw-semibold mocca-u-2411b2">Recibido</span>
+                        </div>
+
+                        <div class="step-item active">
+                            <div class="step-icon-box">☕</div>
+                            <span class="d-block fw-bold mocca-u-2411b2">En Preparación</span>
+                        </div>
+
+                        <div class="step-item">
+                            <div class="step-icon-box">🛵</div>
+                            <span class="d-block fw-semibold text-muted mocca-u-af89d6">En Camino</span>
+                        </div>
+
+                        <div class="step-item">
+                            <div class="step-icon-box">🏠</div>
+                            <span class="d-block fw-semibold text-muted mocca-u-af89d6">Entregado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detalle Dinámico de Productos Comprados -->
+                <div class="mocca-card p-3 shadow-sm">
+                    <h2 class="font-title fw-bold fs-6 mb-2 pb-1 border-bottom mocca-u-b0166e">Resumen de Productos</h2>
+                    
+                    <div id="seguimiento-items-list" class="vstack gap-2 mb-2">
+                        <!-- Se llena dinámicamente con JS -->
+                        <div class="text-center text-muted small py-2">Cargando detalles del pedido...</div>
+                    </div>
+
+                    <div class="border-top pt-2 vstack gap-1">
+                        <div class="d-flex justify-content-between text-muted mocca-u-fb2a71">
+                            <span>Subtotal</span>
+                            <span id="seg-subtotal">$0.00</span>
+                        </div>
+                        <div class="d-flex justify-content-between text-muted mocca-u-fb2a71">
+                            <span>Envío a domicilio</span>
+                            <span id="seg-envio">$0.00</span>
+                        </div>
+                        <div class="d-flex justify-content-between font-title fw-bold fs-6 pt-1 border-top mocca-u-b0166e">
+                            <span>Total Pagado</span>
+                            <span id="seg-total">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-2 text-center bg-white border-top mt-auto">
+        <div class="container">
+            <p class="small text-muted mb-0">&copy; 2026 Café Mocca · Pastelería y Bistro. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/adapters.js"></script>
+    <script src="../js/carrito.js"></script>
+    <script>
+        const PASOS = ['recibido', 'en_preparacion', 'listo', 'entregado'];
+
+        function esc(texto) {
+            return String(texto ?? '')
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;')
+                .replaceAll("'", '&#39;');
+        }
+
+        function dinero(valor) {
+            return `$${(Number(valor) || 0).toFixed(2)}`;
+        }
+
+        function fechaCorta(iso) {
+            if (!iso) return '';
+            const fecha = new Date(iso);
+            if (Number.isNaN(fecha.getTime())) return '';
+            return fecha.toLocaleDateString('es-SV', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        function pintarPasos(estadoCodigo, tipoEntrega) {
+            const card = document.getElementById('stepper-container-card');
+            const banner = document.getElementById('cancelled-banner');
+            const fill = document.getElementById('progress-fill');
+            const badge = document.getElementById('order-status-badge');
+            const items = Array.from(document.querySelectorAll('.step-item'));
+
+            if (estadoCodigo === 'cancelado') {
+                card.classList.add('d-none');
+                banner.classList.remove('d-none');
+                badge.textContent = 'Orden Cancelada';
+                badge.className = 'badge px-2 py-1 rounded-pill fw-semibold mb-1 badge-cancelled';
+                return;
+            }
+
+            card.classList.remove('d-none');
+            banner.classList.add('d-none');
+
+            const etiquetaTercerPaso = items[2]?.querySelector('span');
+            if (etiquetaTercerPaso) {
+                etiquetaTercerPaso.textContent = tipoEntrega === 'recoger' ? 'Listo' : 'En Camino';
+            }
+
+            const indice = PASOS.indexOf(estadoCodigo);
+            const actual = indice < 0 ? 0 : indice;
+
+            items.forEach((item, i) => {
+                item.classList.remove('completed', 'active');
+                if (i < actual) item.classList.add('completed');
+                if (i === actual && estadoCodigo !== 'entregado') item.classList.add('active');
+            });
+
+            if (estadoCodigo === 'entregado') {
+                items.forEach((item) => item.classList.add('completed'));
+                fill.style.width = '100%';
+            } else {
+                fill.style.width = `${(actual / (items.length - 1)) * 100}%`;
+            }
+        }
+
+        function mostrarVacio(contenedor) {
+            contenedor.innerHTML = `
+                <div class="text-center text-muted py-3 small">
+                    No tienes pedidos todavía. <br>
+                    <a href="catalogo.html" class="btn btn-mocca-secondary btn-sm mt-2 px-3">Ir al Catálogo</a>
+                </div>
+            `;
+            document.querySelector('h1').textContent = 'Sin pedidos';
+            document.querySelector('h1').nextElementSibling.textContent = '';
+            document.getElementById('stepper-container-card').classList.add('d-none');
+            document.getElementById('seg-subtotal').textContent = '$0.00';
+            document.getElementById('seg-envio').textContent = '$0.00';
+            document.getElementById('seg-total').textContent = '$0.00';
+        }
+
+        let actualizandoSeguimiento = false;
+
+        function mostrarAlertaSeguimiento(mensaje) {
+            const alerta = document.getElementById('seguimiento-alerta');
+            if (!alerta) return;
+            if (!mensaje) {
+                alerta.textContent = '';
+                alerta.classList.add('d-none');
+                return;
+            }
+            alerta.textContent = mensaje;
+            alerta.classList.remove('d-none');
+        }
+
+        async function cargarSeguimiento({ silencioso = false } = {}) {
+            if (actualizandoSeguimiento) return;
+            actualizandoSeguimiento = true;
+
+            const listaContainer = document.getElementById('seguimiento-items-list');
+            const stepper = document.getElementById('stepper-container-card');
+            const boton = document.getElementById('btn-actualizar-seguimiento');
+            const etiquetaBoton = boton ? boton.textContent : '';
+            const params = new URLSearchParams(window.location.search);
+            const pedidoId = params.get('pedido');
+
+            if (boton && !silencioso) {
+                boton.disabled = true;
+                boton.textContent = 'Actualizando…';
+            }
+            listaContainer.setAttribute('aria-busy', 'true');
+
+            try {
+                const crudo = pedidoId
+                    ? await apiFetch(`/pedidos/${pedidoId}`)
+                    : (await apiFetch('/pedidos/mios'))[0];
+
+                if (!crudo) {
+                    mostrarAlertaSeguimiento('');
+                    mostrarVacio(listaContainer);
+                    return;
+                }
+
+                const pedido = adaptarPedido(crudo);
+                const badge = document.getElementById('order-status-badge');
+                const titulo = document.querySelector('h1');
+                const meta = titulo.nextElementSibling;
+
+                badge.textContent = pedido.estado;
+                badge.className = 'badge px-2 py-1 rounded-pill fw-semibold mb-1 mocca-u-778e1b';
+                titulo.textContent = `Pedido ${pedido.codigo}`;
+
+                const entrega = crudo.fecha_entrega_programada
+                    ? `${pedido.tipo_entrega} · Programada: ${fechaCorta(crudo.fecha_entrega_programada)}`
+                    : pedido.tipo_entrega;
+                meta.textContent = `${fechaCorta(crudo.fecha)} — ${entrega} · ${pedido.metodo_pago}`;
+
+                pintarPasos(pedido.estado_codigo, crudo.tipo_entrega);
+
+                listaContainer.innerHTML = (crudo.detalles || []).map((d) => {
+                    const nombre = d.producto?.nombre || 'Producto';
+                    const pers = d.personalizacion;
+                    const unitario =
+                        (Number(d.precio_aplicado) || 0) +
+                        (Number(d.recargo_personalizacion) || 0);
+
+                    let extra = '';
+                    if (Array.isArray(pers?.opciones) && pers.opciones.length > 0) {
+                        const nombres = pers.opciones
+                            .map((o) => o.opcion?.nombre)
+                            .filter(Boolean);
+                        if (nombres.length > 0) {
+                            extra += `<div class="small text-muted">Opciones: ${esc(nombres.join(', '))}</div>`;
+                        }
+                    }
+                    if (pers?.dedicatoria) {
+                        extra += `<div class="small text-muted">Dedicatoria: ${esc(pers.dedicatoria)}</div>`;
+                    }
+                    if (pers?.notas) {
+                        extra += `<div class="small text-muted">Notas: ${esc(pers.notas)}</div>`;
+                    }
+
+                    return `
+                        <div class="d-flex justify-content-between align-items-center py-1 border-bottom mocca-u-e7992d">
+                            <div>
+                                <h6 class="mb-0 fw-semibold mocca-u-0ed0a1">${esc(nombre)}</h6>
+                                <small class="text-muted">Cantidad: ${d.cantidad} (${dinero(unitario)} c/u)</small>
+                                ${extra}
+                            </div>
+                            <span class="fw-semibold mocca-u-b0166e">${dinero(d.subtotal_linea)}</span>
+                        </div>
+                    `;
+                }).join('');
+
+                document.getElementById('seg-subtotal').textContent = dinero(crudo.subtotal);
+                document.getElementById('seg-envio').textContent = dinero(crudo.costo_envio);
+                document.getElementById('seg-total').textContent = dinero(crudo.total);
+                mostrarAlertaSeguimiento('');
+            } catch (error) {
+                if (error.status === 401) return;
+                const mensaje = error.message || 'No se pudo cargar el pedido.';
+                if (!silencioso || !listaContainer.querySelector('h6')) {
+                    listaContainer.innerHTML = `<div class="text-center text-muted py-3 small">${esc(mensaje)}</div>`;
+                    stepper.classList.add('d-none');
+                }
+                mostrarAlertaSeguimiento(`${mensaje} Intenta de nuevo.`);
+            } finally {
+                actualizandoSeguimiento = false;
+                listaContainer.removeAttribute('aria-busy');
+                if (boton) {
+                    boton.disabled = false;
+                    boton.textContent = etiquetaBoton || '🔄 Actualizar';
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const boton = document.getElementById('btn-actualizar-seguimiento');
+            if (boton) {
+                boton.addEventListener('click', () => cargarSeguimiento());
+            }
+            cargarSeguimiento();
+
+            setInterval(() => {
+                if (!document.hidden) cargarSeguimiento({ silencioso: true });
+            }, 30000);
+        });
+    </script>
+   
+</body>
+</html>

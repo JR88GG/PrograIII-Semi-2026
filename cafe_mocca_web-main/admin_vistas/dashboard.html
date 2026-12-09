@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Administrativo | Café Mocca — Pastelería y Bistro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+  <div class="mocca-admin-wrapper">
+    <!-- Sidebar Fijo en Desktop (>=992px) y Offcanvas en Móvil (<992px) -->
+    <aside class="offcanvas-lg offcanvas-start mocca-sidebar d-flex flex-column justify-content-between p-3" tabindex="-1" id="sidebarAdmin" aria-labelledby="sidebarAdminLabel">
+      <div>
+        <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom">
+          <a href="../usuarios_vistas/index.html" class="text-decoration-none d-flex align-items-center gap-2">
+            <img src="../img/logo/logo-cafe-mocca.webp" alt="Logo Café Mocca" width="110" height="36" loading="lazy">
+          </a>
+          <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebarAdmin" aria-label="Cerrar menú lateral"></button>
+        </div>
+        <p id="sidebarAdminLabel" class="small texto-suave fw-semibold text-uppercase px-2 mb-2">Panel Administrativo</p>
+
+        <nav aria-label="Menú de administración">
+          <ul class="list-unstyled d-flex flex-column gap-1 mb-0">
+            <li><a href="dashboard.html" class="mocca-side-link active" aria-current="page"><i class="bi bi-bar-chart-fill" aria-hidden="true"></i>Dashboard</a></li>
+            <li><a href="pedidos.html" class="mocca-side-link"><i class="bi bi-box-seam" aria-hidden="true"></i>Pedidos</a></li>
+            <li><a href="inventario.html" class="mocca-side-link"><i class="bi bi-clipboard-data" aria-hidden="true"></i>Inventario</a></li>
+            <li><a href="sugerencias-ia.html" class="mocca-side-link"><i class="bi bi-stars" aria-hidden="true"></i>Sugerencias IA</a></li>
+            <li><a href="catalogo.html" class="mocca-side-link"><i class="bi bi-cup-hot" aria-hidden="true"></i>Catálogo y Recetas</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="mocca-admin-user-box mt-4">
+        <div class="d-flex align-items-center gap-2 mb-1">
+          <i class="bi bi-person-badge fs-5" aria-hidden="true"></i>
+          <strong class="small">Herber (Admin)</strong>
+        </div>
+        <a href="../usuarios_vistas/login.html" class="small text-decoration-none">Cerrar sesión</a>
+      </div>
+    </aside>
+
+    <!-- Área Principal -->
+    <div class="mocca-admin-main">
+      <header class="mocca-admin-topbar d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn-mocca-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarAdmin" aria-controls="sidebarAdmin" aria-label="Abrir menú administrativo">
+            <i class="bi bi-list fs-5" aria-hidden="true"></i>
+          </button>
+          <div>
+            <h1 class="h4 mb-0">Resumen del Día</h1>
+            <p class="small texto-suave mb-0">Operaciones en tiempo real de Café Mocca — Pastelería y Bistro</p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <span class="mocca-badge mocca-badge-ok"><i class="bi bi-circle-fill me-1" aria-hidden="true"></i>Tienda Abierta</span>
+          <!-- Único botón primario de la pantalla -->
+          <a href="pedidos.html" class="btn btn-primary">Gestionar Pedidos</a>
+        </div>
+      </header>
+
+      <main class="mocca-admin-content">
+        <!-- Tarjetas KPI -->
+        <section class="row g-3 mb-4" aria-label="Indicadores clave del día">
+          <div class="col-12 col-md-4">
+            <div class="mocca-kpi-card">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="small texto-suave fw-semibold">Ventas de hoy</span>
+                <span id="kpi-ventas-delta" class="mocca-badge mocca-badge-neutro">—</span>
+              </div>
+              <div id="kpi-ventas-hoy" class="mocca-kpi-value mb-1">—</div>
+              <p class="small texto-suave mb-0">Pedidos no cancelados</p>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <div class="mocca-kpi-card">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="small texto-suave fw-semibold">Pedidos Pendientes</span>
+                <span class="mocca-badge mocca-badge-aviso">En curso</span>
+              </div>
+              <div id="kpi-pedidos-pendientes" class="mocca-kpi-value mb-1">—</div>
+              <p id="kpi-pedidos-detalle" class="small texto-suave mb-0">—</p>
+            </div>
+          </div>
+
+          <!-- KPI corregido según indicación del docente: Inventario bajo (incluye insumos) -->
+          <div class="col-12 col-md-4">
+            <div class="mocca-kpi-card">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="small texto-suave fw-semibold">Inventario bajo</span>
+                <span class="mocca-badge mocca-badge-error">Alerta de Stock</span>
+              </div>
+              <div id="kpi-inventario-bajo" class="mocca-kpi-value mb-1">—</div>
+              <p class="small texto-suave mb-0">Insumos y producto terminado bajo el mínimo</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Gráfico de ventas de los últimos 7 días -->
+        <section class="mocca-panel-card mb-4" aria-labelledby="ventas-semana-titulo">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+            <div>
+              <h2 id="ventas-semana-titulo" class="h5 mb-0">Ventas de los últimos 7 días</h2>
+              <p class="small texto-suave mb-0">Pedidos no cancelados, agrupados por día</p>
+            </div>
+            <span id="ventas-semana-total" class="mocca-price fs-5">$0.00</span>
+          </div>
+          <div id="ventas-semana-chart" class="mocca-chart" role="img" aria-label="Gráfico de barras de ventas de los últimos 7 días">
+            <p class="text-center texto-suave small mb-0 w-100">Cargando ventas…</p>
+          </div>
+        </section>
+
+        <!-- Tabla de Pedidos Recientes -->
+        <section class="mocca-table-card" aria-labelledby="recientes-titulo">
+          <div class="p-3 p-md-4 d-flex justify-content-between align-items-center border-bottom">
+            <h2 id="recientes-titulo" class="h5 mb-0">Pedidos Recientes del Día</h2>
+            <a href="pedidos.html" class="btn-mocca-secondary">Ver todos <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table mocca-table mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">ID Pedido</th>
+                  <th scope="col">Cliente</th>
+                  <th scope="col">Producto Principal</th>
+                  <th scope="col">Tipo / Hora</th>
+                  <th scope="col">Total</th>
+                  <th scope="col">Estado</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-pedidos-tbody">
+                <tr>
+                  <td colspan="6" class="text-center py-4 texto-suave">Cargando pedidos recientes...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/guard.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/adapters.js"></script>
+  <script src="../js/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Mocca — Acceso de Usuarios</title>
+
+    <!-- Bootstrap 5.3 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts Oficiales: Montserrat (Títulos) e Inter (Cuerpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Hojas de estilo obligatorias del proyecto -->
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+
+    </head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Header Navbar Minimalista -->
+    <header class="mocca-navbar sticky-top navbar navbar-expand-lg bg-white border-bottom shadow-sm py-2 py-md-3">
+        <div class="container">
+            <a class="navbar-brand font-title fw-bold fs-5 d-flex align-items-center gap-2 mocca-u-b0166e" href="catalogo.html">
+                <img class="mocca-u-48e076" src="../img/logo/logo-cafe-mocca.webp" alt="Café Mocca Logo" width="35" height="35" loading="lazy">
+                <span>Café Mocca</span>
+            </a>
+            <div class="ms-auto">
+                <a href="catalogo.html" class="btn btn-mocca-secondary btn-sm px-3 py-2">
+                    Explorar Catálogo
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal Split-Screen -->
+    <main class="container my-auto py-4 py-md-5 flex-grow-1 d-flex align-items-center">
+        <div class="row justify-content-center w-100 g-0">
+            <div class="col-12 col-lg-10 col-xl-9">
+                
+                <div class="mocca-card overflow-hidden shadow-lg border-0 bg-white mocca-u-9e196b">
+                    <div class="row g-0">
+                        
+                        <!-- Columna Izquierda: Banner Visual con Resguardo de Imagen -->
+                        <div class="col-md-5 position-relative d-none d-md-flex flex-column justify-content-between p-5 text-white mocca-u-e0829d">
+                            <img src="../img/productos/barista-latte-art.webp" 
+                                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=800&auto=format&fit=crop';" 
+                                 alt="Especialidades y café artesanal en Café Mocca" 
+                                 width="600" 
+                                 height="800" 
+                                 loading="lazy" 
+                                 class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover mocca-u-b07cea"
+                                >
+                            
+                            <div class="position-relative z-1">
+                                <span class="badge px-3 py-2 rounded-pill fw-semibold mb-3 mocca-u-5a2d59">
+                                    Bistro & Bakery
+                                </span>
+                                <h1 class="font-title display-6 fw-bold mb-3 text-white">Café Mocca</h1>
+                                <p class="small opacity-90 leading-relaxed mb-0">
+                                    El aroma del grano recién tostado y la alta repostería artesanal en una experiencia única.
+                                </p>
+                            </div>
+
+                            <div class="position-relative z-1 pt-4 border-top border-light border-opacity-25">
+                                <p class="small opacity-75 mb-0 fst-italic">"Un buen café convierte cualquier lugar en un hogar."</p>
+                            </div>
+                        </div>
+
+                        <!-- Columna Derecha: Contenedor con Pestañas (Tabs) -->
+                        <div class="col-12 col-md-7 p-4 p-sm-5 bg-white d-flex flex-column justify-content-center">
+                            
+                            <!-- Pestañas para alternar entre Login y Registro -->
+                            <ul class="nav nav-tabs nav-justified border-bottom mb-4" id="authTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active py-2" id="login-tab" data-bs-toggle="tab" data-bs-target="#login-panel" type="button" role="tab">
+                                        Iniciar Sesión
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link py-2" id="register-tab" data-bs-toggle="tab" data-bs-target="#register-panel" type="button" role="tab">
+                                        Crear Cuenta
+                                    </button>
+                                </li>
+                            </ul>
+
+                            <!-- Alerta de Error Común -->
+                            <div id="auth-alert" class="alert d-none mb-3 border-0 rounded-3 mocca-u-52c76a" role="alert">
+                                <span id="auth-alert-message"></span>
+                            </div>
+
+                            <div class="tab-content" id="authTabsContent">
+                                
+                                <!-- PANEL 1: INICIAR SESIÓN -->
+                                <div class="tab-pane fade show active" id="login-panel" role="tabpanel">
+                                    <form id="form-login">
+                                        <div class="mb-3">
+                                            <label for="login-email" class="form-label fw-semibold small text-uppercase mocca-u-b0166e">Correo Electrónico</label>
+                                            <input type="email" class="form-control form-control-mocca" id="login-email" placeholder="usuario@cafemocca.com" required autocomplete="email">
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="login-password" class="form-label fw-semibold small text-uppercase mocca-u-b0166e">Contraseña</label>
+                                            <div class="input-group">
+                                                <input type="password" class="form-control form-control-mocca border-end-0" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+                                                <button class="btn btn-toggle-eye rounded-end-3 px-3" type="button" id="toggle-login-password" aria-label="Mostrar u ocultar contraseña">👁️</button>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-grid gap-2 mt-4">
+                                            <button type="submit" id="btn-login-submit" class="btn btn-mocca-primary min-touch-target fw-bold">
+                                                Ingresar a mi Cuenta
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+
+                                <!-- PANEL 2: CREAR CUENTA -->
+                                <div class="tab-pane fade" id="register-panel" role="tabpanel">
+                                    <form id="form-register">
+                                        <div class="mb-3">
+                                            <label for="reg-nombre" class="form-label fw-semibold small text-uppercase mocca-u-b0166e">Nombre Completo</label>
+                                            <input type="text" class="form-control form-control-mocca" id="reg-nombre" placeholder="Rodrigo Flores" minlength="2" maxlength="100" autocomplete="name" required>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="reg-email" class="form-label fw-semibold small text-uppercase mocca-u-b0166e">Correo Electrónico</label>
+                                            <input type="email" class="form-control form-control-mocca" id="reg-email" placeholder="usuario@cafemocca.com" required autocomplete="email">
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="reg-password" class="form-label fw-semibold small text-uppercase mocca-u-b0166e">Contraseña</label>
+                                            <div class="input-group">
+                                                <input type="password" class="form-control form-control-mocca border-end-0" id="reg-password" placeholder="••••••••" minlength="8" maxlength="72" required autocomplete="new-password">
+                                                <button class="btn btn-toggle-eye rounded-end-3 px-3" type="button" id="toggle-reg-password" aria-label="Mostrar u ocultar contraseña">👁️</button>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-grid gap-2 mt-4">
+                                            <button type="submit" id="btn-reg-submit" class="btn btn-mocca-primary min-touch-target fw-bold">
+                                                Registrarme en Café Mocca
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-3 text-center bg-white border-top mt-auto">
+        <div class="container">
+            <p class="small text-muted mb-0">&copy; 2026 Café Mocca. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/carrito.js"></script>
+    <!-- Script de Autenticación y UI -->
+    <script type="module">
+        import { loginUser, registerUser, rutaInicioPorRol } from '../js/auth.js';
+
+        const alertContainer = document.getElementById('auth-alert');
+        const alertMsg = document.getElementById('auth-alert-message');
+
+        function showAlert(message) {
+            alertContainer.classList.remove('d-none');
+            alertMsg.textContent = message;
+        }
+
+        function hideAlert() {
+            alertContainer.classList.add('d-none');
+        }
+
+        function setupPasswordToggle(inputId, toggleBtnId) {
+            const btn = document.getElementById(toggleBtnId);
+            if (btn) {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const input = document.getElementById(inputId);
+                    if (input) {
+                        const isPassword = input.type === 'password';
+                        input.type = isPassword ? 'text' : 'password';
+                        btn.textContent = isPassword ? '🙈' : '👁️';
+                    }
+                });
+            }
+        }
+
+        setupPasswordToggle('login-password', 'toggle-login-password');
+        setupPasswordToggle('reg-password', 'toggle-reg-password');
+
+        document.getElementById('form-login').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideAlert();
+
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value.trim();
+
+            if (!email || !password) {
+                showAlert('Por favor completa todos los campos.');
+                return;
+            }
+
+            const btn = document.getElementById('btn-login-submit');
+            btn.disabled = true;
+            btn.textContent = 'Verificando...';
+
+             try {
+                const usuario = await loginUser(email, password);
+                window.location.href = rutaInicioPorRol(usuario);
+            } catch (error) {
+                showAlert(error.message || 'Credenciales incorrectas.');
+                btn.disabled = false;
+                btn.textContent = 'Ingresar a mi Cuenta';
+            }
+        });
+
+        document.getElementById('form-register').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideAlert();
+
+            const nombre = document.getElementById('reg-nombre').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-password').value.trim();
+
+            if (password.length < 8) {
+                showAlert('La contraseña debe tener al menos 8 caracteres.');
+                return;
+            }
+            const btn = document.getElementById('btn-reg-submit');
+            btn.disabled = true;
+            btn.textContent = 'Creando cuenta...';
+            try {
+                await registerUser({ nombre, email, password });
+                showAlert('Cuenta creada. Iniciando sesión...');
+                const usuario = await loginUser(email, password);
+                window.location.href = rutaInicioPorRol(usuario);
+            } catch (error) {
+            showAlert(error.message || 'No se pudo crear la cuenta.');
+            }
+        });
+    </script>
+</body>
+</html>

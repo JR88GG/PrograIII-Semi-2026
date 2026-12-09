@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Mocca — Finalizar Compra</title>
+
+    <!-- Bootstrap 5.3 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts Oficiales -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Hojas de estilo del proyecto -->
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+
+    </head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Header Navbar Oficial Adaptado de Jaime -->
+    <header class="sticky-top bg-white border-bottom shadow-sm py-2">
+        <nav class="navbar navbar-expand-lg container">
+            <a class="navbar-brand font-title fw-bold fs-5 d-flex align-items-center gap-2 mocca-u-b0166e" href="catalogo.html">
+                <img class="mocca-u-48e076" src="../img/logo/logo-cafe-mocca.webp" alt="Café Mocca Logo" width="35" height="35" loading="lazy">
+                <span>Café Mocca</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse order-lg-2" id="menuPrincipal">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1 align-items-lg-center">
+                    <li class="nav-item"><a class="mocca-nav-link nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="mocca-nav-link nav-link" href="catalogo.html">Menú y Catálogo</a></li>
+                    <li class="nav-item"><a class="mocca-nav-link nav-link" href="personalizar.html">Personalizar Pastel</a></li>
+                    <li class="nav-item"><a class="mocca-nav-link nav-link" href="carrito.html">🛒 Carrito</a></li>
+                    <li class="nav-item"><a class="mocca-nav-link nav-link" href="seguimiento.html">Seguimiento</a></li>
+                    <li class="nav-item"><a class="mocca-nav-link nav-link" href="nosotros.html">Nosotros</a></li>
+                    <li class="nav-item"><a class="mocca-nav-link nav-link" href="login.html"><i class="bi bi-person me-1" aria-hidden="true"></i>Cuenta</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="container py-4 flex-grow-1">
+        <!-- Alerta de estado -->
+        <div id="checkout-alert" class="alert d-none mb-3 border-0 rounded-3 py-2 small mocca-u-52c76a" role="alert">
+            <span id="checkout-alert-message"></span>
+        </div>
+
+        <form id="form-checkout">
+            <div class="row g-3 align-items-start">
+                
+                <!-- Columna Izquierda: Datos de Entrega y Pago -->
+                <div class="col-12 col-lg-7">
+                    <div class="mocca-card p-3 shadow-sm">
+                        <h1 class="font-title fw-bold fs-6 mb-2 mocca-u-b0166e">1. Tipo de Entrega y Datos</h1>
+                        
+                        <!-- Selector Tipo de Entrega -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold text-uppercase mb-1 mocca-u-9092f1">Modalidad de Entrega</label>
+                            <div class="d-flex gap-4">
+                                <label class="form-check-custom small fw-semibold">
+                                    <input class="form-check-input" type="radio" name="tipoEntrega" id="entregaDomicilio" value="domicilio" checked>
+                                    <span>🛵 Envío a Domicilio ($2.50)</span>
+                                </label>
+                                <label class="form-check-custom small fw-semibold">
+                                    <input class="form-check-input" type="radio" name="tipoEntrega" id="entregaRetiro" value="retiro">
+                                    <span>🏪 Retiro en Sucursal ($0.00)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-12 col-sm-6">
+                                <label for="nombre-envio" class="form-label fw-semibold text-uppercase mb-1 mocca-u-9092f1">Nombre Completo</label>
+                                <input type="text" class="form-control form-control-mocca" id="nombre-envio" placeholder="Ej. Rodrigo Flores" minlength="2" maxlength="100" autocomplete="name" required>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <label for="telefono-envio" class="form-label fw-semibold text-uppercase mb-1 mocca-u-9092f1">Teléfono / WhatsApp</label>
+                                <input type="tel" class="form-control form-control-mocca" id="telefono-envio" placeholder="7000-0000" pattern="[0-9]{4}-?[0-9]{4}" maxlength="9" inputmode="tel" autocomplete="tel" title="Ingresa 8 dígitos, por ejemplo 7000-0000" required>
+                            </div>
+                            <div class="col-12" id="campo-direccion-container">
+                                <label for="direccion-detallada" class="form-label fw-semibold text-uppercase mb-1 mocca-u-9092f1">Dirección de Entrega (Usulután)</label>
+                                <input type="text" class="form-control form-control-mocca" id="direccion-detallada" placeholder="Colonia, pasaje, número de casa..." maxlength="255" autocomplete="street-address" required>
+                            </div>
+                        </div>
+
+                        <!-- Métodos de Pago -->
+                        <div class="pt-2 border-top">
+                            <label class="form-label fw-semibold text-uppercase mb-1 mocca-u-9092f1">2. Método de Pago</label>
+                            <div class="d-flex flex-wrap gap-3 align-items-center">
+                                <label class="form-check-custom small fw-semibold">
+                                    <input class="form-check-input" type="radio" name="metodoPago" id="pagoEfectivo" value="efectivo" checked>
+                                    <span>💵 Efectivo</span>
+                                </label>
+                                <label class="form-check-custom small fw-semibold">
+                                    <input class="form-check-input" type="radio" name="metodoPago" id="pagoPOS" value="pos">
+                                    <span>💳 Tarjeta (POS al entregar/retirar)</span>
+                                </label>
+                                <label class="form-check-custom small fw-semibold">
+                                    <input class="form-check-input" type="radio" name="metodoPago" id="pagoTransferencia" value="transferencia">
+                                    <span>🏦 Transferencia Bancaria</span>
+                                </label>
+                            </div>
+                            <small class="text-muted d-block mt-1 mocca-u-606efc">* No se solicitarán datos de tarjeta en el sitio web.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Resumen del Pedido con fotos reales -->
+                <div class="col-12 col-lg-5">
+                    <div class="mocca-card p-3 shadow-sm">
+                        <h2 class="font-title fw-bold fs-6 mb-2 pb-1 border-bottom mocca-u-b0166e">Resumen del Pedido</h2>
+                        
+                        <div id="checkout-items-list" class="vstack gap-2 mb-3 mocca-u-c1f277">
+                            <div class="text-center text-muted small py-1 mocca-u-fb2a71">Cargando productos...</div>
+                        </div>
+
+                        <div class="vstack gap-1 border-top pt-2 mb-3">
+                            <div class="d-flex justify-content-between text-muted mocca-u-fb2a71">
+                                <span>Subtotal</span>
+                                <span id="checkout-subtotal">$0.00</span>
+                            </div>
+                            <div class="d-flex justify-content-between text-muted mocca-u-fb2a71">
+                                <span>Envío</span>
+                                <span id="checkout-envio">$2.50</span>
+                            </div>
+                            <div class="d-flex justify-content-between font-title fw-bold fs-6 pt-1 border-top mocca-u-b0166e">
+                                <span>Total</span>
+                                <span id="checkout-total">$2.50</span>
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" id="btn-procesar-pedido" class="btn btn-mocca-primary fw-bold py-2">
+                                Confirmar Pedido
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-2 text-center bg-white border-top mt-auto">
+        <div class="container">
+            <p class="small text-muted mb-0 mocca-u-af89d6">&copy; 2026 Café Mocca · Pastelería y Bistro. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/carrito.js"></script>
+    <script>
+        let costoEnvioDomicilio = null;
+        const MAPA_PAGO = { efectivo: 1, transferencia: 2, pos: 3 };
+        let subtotalGlobal = 0;
+
+        const radioDomicilio = document.getElementById('entregaDomicilio');
+        const radioRetiro = document.getElementById('entregaRetiro');
+        const direccionContainer = document.getElementById('campo-direccion-container');
+        const direccionInput = document.getElementById('direccion-detallada');
+        const alertContainer = document.getElementById('checkout-alert');
+        const alertMessage = document.getElementById('checkout-alert-message');
+        const btnProcesar = document.getElementById('btn-procesar-pedido');
+
+        function mostrarError(mensaje) {
+            alertContainer.classList.remove('d-none');
+            alertMessage.textContent = mensaje;
+        }
+
+        function ocultarError() {
+            alertContainer.classList.add('d-none');
+            alertMessage.textContent = '';
+        }
+
+        function metodoPagoSeleccionado() {
+            const radio = document.querySelector('input[name="metodoPago"]:checked');
+            return MAPA_PAGO[radio?.value] || 1;
+        }
+        async function cargarCostoEnvio() {
+            try {
+                const datos = await apiFetch('/configuracion/costo-envio');
+                const valor = Number(datos.costo_envio_domicilio);
+                costoEnvioDomicilio = Number.isFinite(valor) ? valor : null;
+            } catch {
+                costoEnvioDomicilio = null;
+            }
+        }
+
+        function actualizarTotales() {
+            const esDomicilio = radioDomicilio.checked;
+            const envioConocido = costoEnvioDomicilio !== null;
+            const envioActual = esDomicilio && envioConocido ? costoEnvioDomicilio : 0.00;
+
+            document.getElementById('checkout-envio').textContent =
+                esDomicilio && !envioConocido ? '—' : `$${envioActual.toFixed(2)}`;
+            document.getElementById('checkout-total').textContent = `$${(subtotalGlobal + envioActual).toFixed(2)}`;
+
+            if (esDomicilio) {
+                direccionContainer.style.display = 'block';
+                direccionInput.setAttribute('required', 'required');
+            } else {
+                direccionContainer.style.display = 'none';
+                direccionInput.removeAttribute('required');
+            }
+        }
+
+        radioDomicilio.addEventListener('change', actualizarTotales);
+        radioRetiro.addEventListener('change', actualizarTotales);
+
+        function cargarResumenCheckout() {
+            const listaContainer = document.getElementById('checkout-items-list');
+            const carrito = Carrito.leer();
+
+            if (!carrito || carrito.length === 0) {
+                listaContainer.innerHTML = '<div class="text-center text-muted small py-2">El carrito está vacío.</div>';
+                subtotalGlobal = 0;
+                document.getElementById('checkout-subtotal').textContent = '$0.00';
+                actualizarTotales();
+                btnProcesar.disabled = true;
+                return;
+            }
+
+            subtotalGlobal = 0;
+            let htmlContent = '';
+
+            carrito.forEach((item) => {
+                const totalItem = Carrito.totalLinea(item);
+                const imgRuta = Carrito.resolverRuta(item.imagen_url);
+                subtotalGlobal += totalItem;
+
+                htmlContent += `
+                    <div class="d-flex justify-content-between align-items-center py-1 border-bottom mocca-u-e7992d">
+                        <div class="d-flex align-items-center gap-2">
+                            <img src="${imgRuta}" alt="${item.nombre}" width="40" height="40" class="rounded-2 shadow-sm mocca-u-072bce" loading="lazy">
+                            <div>
+                                <span class="d-block fw-semibold text-truncate mocca-u-e19bd4">${item.nombre}</span>
+                                <small class="text-muted">x${item.cantidad} ($${item.precio_unitario.toFixed(2)})</small>
+                            </div>
+                        </div>
+                        <span class="fw-semibold mocca-u-b0166e">$${totalItem.toFixed(2)}</span>
+                    </div>
+                `;
+            });
+
+            listaContainer.innerHTML = htmlContent;
+            document.getElementById('checkout-subtotal').textContent = `$${subtotalGlobal.toFixed(2)}`;
+            btnProcesar.disabled = false;
+            actualizarTotales();
+        }
+
+            function construirDetalles(carrito) {
+            return carrito.map((item) => {
+                const detalle = {
+                    producto_id: item.producto_id,
+                    cantidad: item.cantidad
+                };
+
+                const pers = item.personalizacion;
+                if (pers) {
+                    const personalizacion = {
+                        dedicatoria: (pers.mensaje || '').trim() || null,
+                        notas: (pers.notas || '').trim() || null
+                    };
+                    if (pers.fecha_entrega_deseada) {
+                        personalizacion.fecha_entrega_deseada = new Date(
+                            `${pers.fecha_entrega_deseada}T12:00:00`
+                        ).toISOString();
+                    }
+                    if (Array.isArray(pers.opciones) && pers.opciones.length > 0) {
+                        personalizacion.opciones = pers.opciones;
+                    }
+                    detalle.personalizacion = personalizacion;
+                }
+
+                return detalle;
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await cargarCostoEnvio();
+            cargarResumenCheckout();
+        });
+
+        document.getElementById('form-checkout').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            ocultarError();
+
+            const carrito = Carrito.leer();
+            if (carrito.length === 0) {
+                mostrarError('Tu carrito está vacío.');
+                return;
+            }
+
+            const nombre = document.getElementById('nombre-envio').value.trim();
+            const telefono = document.getElementById('telefono-envio').value.trim();
+            const esDomicilio = radioDomicilio.checked;
+            const direccion = direccionInput.value.trim();
+
+            if (!nombre || !telefono || (esDomicilio && !direccion)) {
+                mostrarError('Por favor, completa todos los campos requeridos para el envío.');
+                return;
+            }
+
+            const datos = {
+                tipo_entrega: esDomicilio ? 'domicilio' : 'recoger',
+                metodo_pago_id: metodoPagoSeleccionado(),
+                contacto_nombre: nombre,
+                contacto_telefono: telefono,
+                detalles: construirDetalles(carrito)
+            };
+            if (esDomicilio) datos.direccion_entrega = direccion;
+
+            btnProcesar.disabled = true;
+            btnProcesar.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Procesando pedido...';
+
+            try {
+                const pedido = await apiFetch('/pedidos/', {
+                    method: 'POST',
+                    body: JSON.stringify(datos)
+                });
+
+                Carrito.vaciar();
+                window.location.href = `seguimiento.html?pedido=${pedido.id}`;
+            } catch (error) {
+                mostrarError(error.message || 'No se pudo procesar el pedido.');
+                btnProcesar.disabled = false;
+                btnProcesar.textContent = 'Confirmar Pedido';
+            }
+        });
+    </script>
+</body>
+</html>

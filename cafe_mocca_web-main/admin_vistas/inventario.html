@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Mocca — Control de Inventario</title>
+
+    <!-- Bootstrap 5.3 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Hojas de estilo del proyecto -->
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+    <div class="mocca-admin-wrapper d-flex min-vh-100 position-relative">
+        
+        <!-- Sidebar Fijo en Desktop (>=992px) y Offcanvas en Móvil (<992px) -->
+        <aside class="offcanvas-lg offcanvas-start mocca-sidebar d-flex flex-column justify-content-between p-3 border-end bg-white position-fixed h-100 mocca-u-3e0306" tabindex="-1" id="sidebarAdmin" aria-labelledby="sidebarAdminLabel">
+            <div>
+                <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom">
+                    <a href="../usuarios_vistas/index.html" class="text-decoration-none d-flex align-items-center gap-2">
+                        <img class="mocca-u-48e076" src="../img/logo/logo-cafe-mocca.webp" alt="Logo Café Mocca" width="110" height="36" loading="lazy">
+                    </a>
+                    <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebarAdmin" aria-label="Cerrar menú lateral"></button>
+                </div>
+                <p id="sidebarAdminLabel" class="small texto-suave fw-semibold text-uppercase px-2 mb-2 text-muted mocca-u-dcab71">Panel Administrativo</p>
+
+                <nav aria-label="Menú de administración">
+                    <ul class="list-unstyled d-flex flex-column gap-1 mb-0">
+                        <li><a href="dashboard.html" class="mocca-side-link nav-link px-2 py-2 rounded text-dark"><i class="bi bi-bar-chart-fill me-2" aria-hidden="true"></i>Dashboard</a></li>
+                        <li><a href="pedidos.html" class="mocca-side-link nav-link px-2 py-2 rounded text-dark"><i class="bi bi-box-seam me-2" aria-hidden="true"></i>Pedidos</a></li>
+                        <li><a href="inventario.html" class="mocca-side-link nav-link px-2 py-2 rounded active fw-bold mocca-u-5a2d59" aria-current="page"><i class="bi bi-clipboard-data me-2" aria-hidden="true"></i>Inventario</a></li>
+                        <li><a href="sugerencias-ia.html" class="mocca-side-link nav-link px-2 py-2 rounded text-dark"><i class="bi bi-stars me-2" aria-hidden="true"></i>Sugerencias IA</a></li>
+                        <li><a href="catalogo.html" class="mocca-side-link nav-link px-2 py-2 rounded text-dark"><i class="bi bi-cup-hot me-2" aria-hidden="true"></i>Catálogo y Recetas</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="pt-3 border-top small text-muted text-center">
+                <span>Café Mocca Admin v2.0</span>
+            </div>
+        </aside>
+
+        <!-- Contenedor Principal de la Página -->
+        <div class="flex-grow-1 d-flex flex-column main-content-wrapper w-100">
+            
+            <!-- Header Navbar Superior para Móviles y Acceso Rápido -->
+            <header class="navbar navbar-expand-lg bg-white border-bottom shadow-sm py-2 px-3 sticky-top">
+                <div class="container-fluid px-0">
+                    <button class="btn btn-outline-secondary d-lg-none me-2 btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarAdmin" aria-controls="sidebarAdmin" aria-label="Abrir menú lateral">
+                        <i class="bi bi-list fs-5"></i>
+                    </button>
+                    <span class="font-title fw-bold fs-5 mocca-u-b0166e">📦 Control de Inventario</span>
+                    <div class="ms-auto d-flex gap-2">
+                        <a href="sugerencias-ia.html" class="btn btn-outline-secondary btn-sm rounded-pill px-3">Sugerencias IA</a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Contenido Principal -->
+            <main class="container-fluid p-4 flex-grow-1 mocca-u-19de0a">
+
+                <div id="inventario-alert" class="alert border-0 rounded-3 py-2 small mb-3 d-none" role="alert"></div>
+                
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                    <div>
+                        <h1 class="font-title fw-bold fs-4 mb-1 mocca-u-b0166e">Gestión de Stock y Movimientos</h1>
+                        <p class="text-muted small mb-0">Control en tiempo real de insumos, stock de productos terminados y registro de mermas/compras.</p>
+                    </div>
+                     <div class="d-flex gap-2">
+                        <button class="btn btn-outline-secondary btn-sm px-3 py-2" data-bs-toggle="modal" data-bs-target="#modalInsumo">
+                            ➕ Nuevo insumo
+                        </button>
+                        <button class="btn btn-mocca-primary btn-sm px-3 py-2" data-bs-toggle="modal" data-bs-target="#modalMovimiento">
+                            ➕ Registrar Movimiento
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mocca-card p-3 shadow-sm mb-4">
+                    <ul class="nav nav-tabs nav-tabs-mocca mb-3" id="inventarioTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="tab-insumos" data-bs-toggle="tab" data-bs-target="#panel-insumos" type="button" role="tab">1. Insumos</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab-productos" data-bs-toggle="tab" data-bs-target="#panel-productos" type="button" role="tab">2. Productos Terminados</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab-movimientos" data-bs-toggle="tab" data-bs-target="#panel-movimientos" type="button" role="tab">3. Movimientos</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content" id="inventarioTabsContent">
+                        
+                        <!-- PESTAÑA 1: INSUMOS -->
+                        <div class="tab-pane fade show active" id="panel-insumos" role="tabpanel">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle small mb-0">
+                                    <thead class="table-light">
+                                        <tr>   
+                                            <th>Insumo</th>
+                                            <th>Tipo</th>
+                                            <th>Stock Actual</th>
+                                            <th>Unidad</th>
+                                            <th>Estado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-insumos"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- PESTAÑA 2: PRODUCTOS TERMINADOS -->
+                        <div class="tab-pane fade" id="panel-productos" role="tabpanel">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle small mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Producto</th>
+                                            <th>Tipo</th>
+                                            <th>Disponible</th>
+                                            <th>Precio Venta</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-productos"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- PESTAÑA 3: MOVIMIENTOS -->
+                        <div class="tab-pane fade" id="panel-movimientos" role="tabpanel">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle small mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Fecha</th>
+                                            <th>Tipo</th>
+                                            <th>Elemento</th>
+                                            <th>Cantidad</th>
+                                            <th>Detalle / Motivo</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-movimientos"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </main>
+
+            <!-- Footer -->
+            <footer class="py-3 text-center bg-white border-top mt-auto">
+                <div class="container-fluid">
+                    <p class="small text-muted mb-0 mocca-u-af89d6">&copy; 2026 Café Mocca · Pastelería y Bistro.</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- MODAL EMERGENTE: REGISTRAR MOVIMIENTO -->
+    <div class="modal fade" id="modalMovimiento" tabindex="-1" aria-labelledby="modalMovimientoLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title font-title fw-bold fs-6 mocca-u-b0166e" id="modalMovimientoLabel">Registrar Movimiento de Inventario</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="form-movimiento" novalidate>
+                     <div id="movimiento-error" class="alert alert-danger d-none py-2 mb-0 small" role="alert"></div>
+                    <div class="modal-body vstack gap-2 py-3">
+                        
+                        <div>
+                            <label class="form-label fw-semibold small mb-1 mocca-u-b0166e" for="select-tipo-movimiento">Tipo de Movimiento *</label>
+                            <select class="form-select form-select-mocca" id="select-tipo-movimiento" required>
+                                <option value="compra" selected>📦 Compra (Ingreso de Stock)</option>
+                                <option value="merma">🗑️ Merma (Pérdida / Desecho)</option>
+                                <option value="ajuste">⚙️ Ajuste Manual</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="form-label fw-semibold small mb-1 mocca-u-b0166e" for="select-insumo-movimiento">Insumo / Producto *</label>
+                            <select class="form-select form-select-mocca" id="select-insumo-movimiento" required>
+                                <option value="">Seleccionar elemento...</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="form-label fw-semibold small mb-1 mocca-u-b0166e" for="input-cantidad-movimiento">Cantidad *</label>
+                            <input type="number" step="0.01" min="0.01" class="form-control form-control-mocca" id="input-cantidad-movimiento" placeholder="Ej. 5.0" required>
+                        </div>
+
+                        <div id="campo-motivo-merma" class="d-none">
+                            <label class="form-label fw-semibold small mb-1 text-danger" for="input-motivo-merma">Motivo de Merma *</label>
+                            <select class="form-select form-select-mocca" id="input-motivo-merma">
+                                <option value="">Seleccionar motivo...</option>
+                                <option value="vencimiento">Producto Vencido</option>
+                                <option value="dano">Dañado / Derramado</option>
+                                <option value="calidad">Falla de Calidad</option>
+                            </select>
+                        </div>
+
+                        <div id="campo-costo-compra">
+                             <label class="form-label fw-semibold small mb-1 mocca-u-b0166e" for="input-costo-compra">Costo unitario ($) *</label>
+                            <input type="number" step="0.01" min="0.01" class="form-control form-control-mocca" placeholder="0.00" id="input-costo-compra">
+                        </div>
+                        <div id="campo-direccion-ajuste" class="d-none">
+                            <label class="form-label fw-semibold small mb-1 mocca-u-b0166e" for="select-direccion-ajuste">Dirección del ajuste *</label>
+                            <select class="form-select form-select-mocca" id="select-direccion-ajuste">
+                                <option value="positivo" selected>Sumar stock (+)</option>
+                                <option value="negativo">Restar stock (−)</option>
+                            </select>
+                        </div>
+
+                        <div id="campo-notas-ajuste" class="d-none">
+                            <label class="form-label fw-semibold small mb-1 text-danger" for="input-notas-ajuste">Justificación del ajuste *</label>
+                            <input type="text" class="form-control form-control-mocca" id="input-notas-ajuste" maxlength="255" placeholder="Ej. Conteo físico de cierre">
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top py-2">
+                        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-mocca-primary btn-sm px-3">Guardar Movimiento</button>
+                    </div>
+                                         
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/guard.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/adapters.js"></script>
+    <script>
+        const ETIQUETAS_MOVIMIENTO = {
+            entrada_compra: "Compra / Entrada",
+            salida_consumo: "Consumo",
+            merma: "Merma",
+            ajuste_positivo: "Ajuste (+)",
+            ajuste_negativo: "Ajuste (−)"
+        };
+        const TIPOS_ENTRADA = ["entrada_compra", "ajuste_positivo"];
+
+        let insumosCache = [];
+        let movimientosCache = [];
+        let inventarioProductosCache = [];
+        let mapaProductos = {};
+
+        function numero(valor) {
+            return Number(valor) || 0;
+        }
+
+        function cantidadCorta(valor) {
+            return numero(valor).toLocaleString("es-SV", { maximumFractionDigits: 3 });
+        }
+
+        function dinero(valor) {
+            return `$${numero(valor).toFixed(2)}`;
+        }
+
+        function fechaCorta(iso) {
+            if (!iso) return "";
+            const fecha = new Date(iso);
+            if (Number.isNaN(fecha.getTime())) return "";
+            return fecha.toLocaleDateString("es-SV", { day: "2-digit", month: "short", year: "numeric" });
+        }
+
+        function esc(texto) {
+            return String(texto ?? "")
+                .replaceAll("&", "&amp;")
+                .replaceAll("<", "&lt;")
+                .replaceAll(">", "&gt;")
+                .replaceAll('"', "&quot;")
+                .replaceAll("'", "&#39;");
+        }
+
+        function mostrarAlerta(mensaje, tipo = "success") {
+            const contenedor = document.getElementById("inventario-alert");
+            contenedor.className = `alert alert-${tipo} border-0 rounded-3 py-2 small mb-3`;
+            contenedor.textContent = mensaje;
+        }
+
+        function badgeEstado(estado) {
+            const clase = estado === "Sin stock"
+                ? "bg-danger"
+                : estado === "Bajo"
+                    ? "bg-warning text-dark"
+                    : "bg-success";
+            return `<span class="badge ${clase}">${esc(estado)}</span>`;
+        }
+
+        function renderInsumos() {
+            const tbody = document.getElementById("tbody-insumos");
+            const select = document.getElementById("select-insumo-movimiento");
+            tbody.replaceChildren();
+            select.replaceChildren();
+
+            const placeholder = document.createElement("option");
+            placeholder.value = "";
+            placeholder.textContent = "Seleccionar elemento...";
+            select.appendChild(placeholder);
+
+            if (insumosCache.length === 0) {
+                const tr = document.createElement("tr");
+                const td = document.createElement("td");
+                td.colSpan = 5;
+                td.className = "text-center text-muted py-4";
+                td.textContent = "No hay insumos registrados. Crea el primero con «Nuevo insumo».";
+                tr.appendChild(td);
+                tbody.appendChild(tr);
+                return;
+            }
+
+            insumosCache.forEach((item) => {
+                const unidad = item.unidad?.codigo || "";
+                const tr = document.createElement("tr");
+
+                const tdNombre = document.createElement("td");
+                tdNombre.className = "fw-semibold";
+                tdNombre.textContent = item.nombre;
+
+                const tdTipo = document.createElement("td");
+                tdTipo.textContent = item.tipo;
+
+                const tdStock = document.createElement("td");
+                tdStock.textContent = `${cantidadCorta(item.stock_actual)} ${unidad}`;
+
+                const tdUnidad = document.createElement("td");
+                tdUnidad.textContent = item.unidad?.nombre || "—";
+
+                const tdEstado = document.createElement("td");
+                tdEstado.innerHTML = badgeEstado(item.estado);
+
+                tr.append(tdNombre, tdTipo, tdStock, tdUnidad, tdEstado);
+                tbody.appendChild(tr);
+
+                const opt = document.createElement("option");
+                opt.value = String(item.id);
+                opt.textContent = `${item.nombre} (${unidad})`;
+                select.appendChild(opt);
+            });
+        }
+
+        function renderProductos() {
+            const tbody = document.getElementById("tbody-productos");
+            tbody.replaceChildren();
+
+            if (inventarioProductosCache.length === 0) {
+                const tr = document.createElement("tr");
+                const td = document.createElement("td");
+                td.colSpan = 4;
+                td.className = "text-center text-muted py-4";
+                td.textContent = "No hay productos terminados con inventario registrado.";
+                tr.appendChild(td);
+                tbody.appendChild(tr);
+                return;
+            }
+
+            inventarioProductosCache.forEach((fila) => {
+                const info = mapaProductos[fila.producto_id] || {};
+                const tr = document.createElement("tr");
+
+                const tdNombre = document.createElement("td");
+                tdNombre.className = "fw-semibold";
+                tdNombre.textContent = fila.producto?.nombre || info.nombre || `#${fila.producto_id}`;
+
+                const tdCat = document.createElement("td");
+                tdCat.textContent = info.categoria || "—";
+
+                const tdDisp = document.createElement("td");
+                const disponible = numero(fila.cantidad_disponible);
+                tdDisp.textContent = cantidadCorta(disponible);
+                if (disponible <= numero(fila.stock_minimo)) {
+                    const badge = document.createElement("span");
+                    badge.className = "badge bg-warning text-dark ms-2";
+                    badge.textContent = "Bajo";
+                    tdDisp.appendChild(badge);
+                }
+
+                const tdPrecio = document.createElement("td");
+                tdPrecio.textContent = dinero(info.precio_base);
+
+                tr.append(tdNombre, tdCat, tdDisp, tdPrecio);
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderMovimientos() {
+            const tbody = document.getElementById("tbody-movimientos");
+            tbody.replaceChildren();
+
+            if (movimientosCache.length === 0) {
+                const tr = document.createElement("tr");
+                const td = document.createElement("td");
+                td.colSpan = 5;
+                td.className = "text-center text-muted py-4";
+                td.textContent = "Todavía no hay movimientos registrados.";
+                tr.appendChild(td);
+                tbody.appendChild(tr);
+                return;
+            }
+
+            movimientosCache.forEach((mov) => {
+                const esEntrada = TIPOS_ENTRADA.includes(mov.tipo);
+                const unidad = mov.insumo?.unidad?.codigo || "";
+                const tr = document.createElement("tr");
+
+                const tdFecha = document.createElement("td");
+                tdFecha.textContent = fechaCorta(mov.fecha);
+
+                const tdTipo = document.createElement("td");
+                const badge = document.createElement("span");
+                badge.className = esEntrada ? "badge bg-primary" : "badge bg-danger";
+                badge.textContent = ETIQUETAS_MOVIMIENTO[mov.tipo] || mov.tipo;
+                tdTipo.appendChild(badge);
+
+                const tdElem = document.createElement("td");
+                tdElem.textContent = mov.insumo?.nombre || `#${mov.insumo_id}`;
+
+                const tdCant = document.createElement("td");
+                tdCant.textContent = `${esEntrada ? "+" : "−"}${cantidadCorta(mov.cantidad)} ${unidad}`;
+
+                const tdMotivo = document.createElement("td");
+                tdMotivo.textContent = mov.notas || "—";
+
+                tr.append(tdFecha, tdTipo, tdElem, tdCant, tdMotivo);
+                tbody.appendChild(tr);
+            });
+        }
+
+        async function cargarTodo() {
+            try {
+                const [insumos, movimientos] = await Promise.all([
+                    apiFetch("/insumos"),
+                    apiFetch("/insumos/movimientos?limite=100")
+                ]);
+                insumosCache = insumos;
+                movimientosCache = movimientos;
+                renderInsumos();
+                renderMovimientos();
+            } catch (error) {
+                mostrarAlerta(error.message || "No se pudieron cargar los insumos.", "danger");
+            }
+        }
+
+        async function cargarProductosTerminados() {
+            try {
+                const [inventario, productos, categorias] = await Promise.all([
+                    apiFetch("/inventario/"),
+                    apiFetch("/productos/"),
+                    apiFetch("/categorias/")
+                ]);
+                const mapaCategorias = mapaDeCategorias(categorias);
+                mapaProductos = {};
+                productos
+                    .map((p) => adaptarProducto(p, mapaCategorias))
+                    .forEach((p) => {
+                        mapaProductos[p.id] = p;
+                    });
+                inventarioProductosCache = inventario;
+                renderProductos();
+            } catch (error) {
+                mostrarAlerta(error.message || "No se pudieron cargar los productos terminados.", "danger");
+            }
+        }
+
+        async function cargarUnidades() {
+            const select = document.getElementById("insumo-unidad");
+            try {
+                const unidades = await apiFetch("/unidades");
+                select.replaceChildren();
+                const placeholder = document.createElement("option");
+                placeholder.value = "";
+                placeholder.textContent = "Seleccionar unidad...";
+                select.appendChild(placeholder);
+                unidades.forEach((unidad) => {
+                    const opt = document.createElement("option");
+                    opt.value = String(unidad.id);
+                    opt.textContent = `${unidad.nombre} (${unidad.codigo})`;
+                    select.appendChild(opt);
+                });
+            } catch (error) {
+                mostrarAlerta(error.message || "No se pudieron cargar las unidades.", "danger");
+            }
+        }
+
+        function aplicarReglasTipo() {
+            const tipo = document.getElementById("select-tipo-movimiento").value;
+            const esCompra = tipo === "compra";
+            const esMerma = tipo === "merma";
+            const esAjuste = tipo === "ajuste";
+
+            document.getElementById("campo-costo-compra").classList.toggle("d-none", !esCompra);
+            document.getElementById("input-costo-compra").required = esCompra;
+
+            document.getElementById("campo-motivo-merma").classList.toggle("d-none", !esMerma);
+            document.getElementById("input-motivo-merma").required = esMerma;
+
+            document.getElementById("campo-direccion-ajuste").classList.toggle("d-none", !esAjuste);
+            document.getElementById("campo-notas-ajuste").classList.toggle("d-none", !esAjuste);
+            document.getElementById("input-notas-ajuste").required = esAjuste;
+        }
+
+        function motivoMermaTexto() {
+            const select = document.getElementById("input-motivo-merma");
+            const opcion = select.selectedOptions[0];
+            return opcion ? opcion.textContent.trim() : "";
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("select-tipo-movimiento").addEventListener("change", aplicarReglasTipo);
+            aplicarReglasTipo();
+
+            document.getElementById("modalMovimiento").addEventListener("show.bs.modal", () => {
+                document.getElementById("movimiento-error").classList.add("d-none");
+            });
+            document.getElementById("modalInsumo").addEventListener("show.bs.modal", () => {
+                document.getElementById("insumo-error").classList.add("d-none");
+            });
+
+            document.getElementById("form-movimiento").addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const errorBox = document.getElementById("movimiento-error");
+                errorBox.classList.add("d-none");
+
+                const insumoId = document.getElementById("select-insumo-movimiento").value;
+                const cantidad = Number.parseFloat(document.getElementById("input-cantidad-movimiento").value);
+                const tipoUi = document.getElementById("select-tipo-movimiento").value;
+
+                if (!insumoId || !Number.isFinite(cantidad) || cantidad <= 0) {
+                    errorBox.textContent = "Selecciona un insumo y una cantidad mayor que cero.";
+                    errorBox.classList.remove("d-none");
+                    return;
+                }
+
+                let tipo = "entrada_compra";
+                let notas = "";
+                let costoUnitario = null;
+
+                if (tipoUi === "compra") {
+                    const costo = Number.parseFloat(document.getElementById("input-costo-compra").value);
+                    if (!Number.isFinite(costo) || costo < 0) {
+                        errorBox.textContent = "Ingresa un costo unitario válido.";
+                        errorBox.classList.remove("d-none");
+                        return;
+                    }
+                    tipo = "entrada_compra";
+                    costoUnitario = costo;
+                    notas = "Compra";
+                } else if (tipoUi === "merma") {
+                    const motivo = motivoMermaTexto();
+                    if (!motivo) {
+                        errorBox.textContent = "Selecciona el motivo de la merma.";
+                        errorBox.classList.remove("d-none");
+                        return;
+                    }
+                    tipo = "merma";
+                    notas = `Merma: ${motivo}`;
+                } else {
+                    const direccion = document.getElementById("select-direccion-ajuste").value;
+                    const justificacion = document.getElementById("input-notas-ajuste").value.trim();
+                    if (!justificacion) {
+                        errorBox.textContent = "Escribe la justificación del ajuste.";
+                        errorBox.classList.remove("d-none");
+                        return;
+                    }
+                    tipo = direccion === "negativo" ? "ajuste_negativo" : "ajuste_positivo";
+                    notas = `Ajuste: ${justificacion}`;
+                }
+
+                const boton = e.target.querySelector('button[type="submit"]');
+                boton.disabled = true;
+                try {
+                    const payload = { tipo, cantidad, notas };
+                    if (costoUnitario !== null) payload.costo_unitario = costoUnitario;
+
+                    await apiFetch(`/insumos/${insumoId}/movimientos`, {
+                        method: "POST",
+                        body: JSON.stringify(payload)
+                    });
+
+                    bootstrap.Modal.getOrCreateInstance(document.getElementById("modalMovimiento")).hide();
+                    e.target.reset();
+                    aplicarReglasTipo();
+                    await cargarTodo();
+                    mostrarAlerta("Movimiento registrado y stock actualizado.");
+                } catch (error) {
+                    errorBox.textContent = error.message || "No se pudo registrar el movimiento.";
+                    errorBox.classList.remove("d-none");
+                } finally {
+                    boton.disabled = false;
+                }
+            });
+
+            document.getElementById("form-insumo").addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const errorBox = document.getElementById("insumo-error");
+                errorBox.classList.add("d-none");
+
+                const nombre = document.getElementById("insumo-nombre").value.trim();
+                const unidadId = document.getElementById("insumo-unidad").value;
+                const tipo = document.getElementById("insumo-tipo").value;
+                const minimo = Number.parseFloat(document.getElementById("insumo-minimo").value);
+
+                if (nombre.length < 2 || !unidadId || !Number.isFinite(minimo) || minimo < 0) {
+                    errorBox.textContent = "Completa nombre, unidad y un stock mínimo válido.";
+                    errorBox.classList.remove("d-none");
+                    return;
+                }
+
+                const boton = e.target.querySelector('button[type="submit"]');
+                boton.disabled = true;
+                try {
+                    await apiFetch("/insumos", {
+                        method: "POST",
+                        body: JSON.stringify({
+                            nombre,
+                            tipo,
+                            unidad_medida_id: Number(unidadId),
+                            stock_minimo: minimo
+                        })
+                    });
+
+                    bootstrap.Modal.getOrCreateInstance(document.getElementById("modalInsumo")).hide();
+                    e.target.reset();
+                    await cargarTodo();
+                    mostrarAlerta("Insumo creado. Registra una compra para cargar stock.");
+                } catch (error) {
+                    errorBox.textContent = error.message || "No se pudo crear el insumo.";
+                    errorBox.classList.remove("d-none");
+                } finally {
+                    boton.disabled = false;
+                }
+            });
+
+            cargarUnidades();
+            cargarTodo();
+            cargarProductosTerminados();
+        });
+    </script>
+     <!-- MODAL EMERGENTE: NUEVO INSUMO -->
+    <div class="modal fade" id="modalInsumo" tabindex="-1" aria-labelledby="modalInsumoLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title font-title fw-bold fs-6 mocca-u-b0166e" id="modalInsumoLabel">Nuevo Insumo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <form id="form-insumo" novalidate>
+                    <div class="modal-body vstack gap-2 py-3">
+                        <div id="insumo-error" class="alert alert-danger d-none py-2 mb-0 small" role="alert"></div>
+                        <div>
+                            <label class="form-label fw-semibold small mb-1 mocca-u-b0166e" for="insumo-nombre">Nombre *</label>
+                            <input type="text" class="form-control form-control-mocca" id="insumo-nombre" minlength="2" maxlength="120" placeholder="Ej. Café en grano" required>
+                        </div>
+                        <div>
+                            <label class="form-label fw-semibold small mb-1 mocca-u-b0166e" for="insumo-tipo">Tipo *</label>
+                            <select class="form-select form-select-mocca" id="insumo-tipo" required>
+                                <option value="ingrediente" selected>Ingrediente</option>
+                                <option value="empaque">Empaque</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label fw-semibold small mb-1 mocca-u-b0166e" for="insumo-unidad">Unidad de medida *</label>
+                            <select class="form-select form-select-mocca" id="insumo-unidad" required>
+                                <option value="">Seleccionar unidad...</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label fw-semibold small mb-1 mocca-u-b0166e" for="insumo-minimo">Stock mínimo *</label>
+                            <input type="number" step="0.001" min="0" value="0" class="form-control form-control-mocca" id="insumo-minimo" required>
+                        </div>
+                        <small class="text-muted">El stock inicial es 0; se carga registrando una compra (entrada) en el kárdex.</small>
+                    </div>
+                    <div class="modal-footer border-top py-2">
+                        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-mocca-primary btn-sm px-3">Crear insumo</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
