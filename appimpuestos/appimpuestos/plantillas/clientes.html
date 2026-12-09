@@ -1,5 +1,4 @@
-
-    <form id="frmCliente">
+<form id="frmCliente">
     <div class="card text-bg-dark mb-3" style="min-width: 600px;">
         <div class="card-header">
             <div class="d-flex">
@@ -59,7 +58,7 @@
 </form>
 <script>
     var accion = 'nuevo',
-        idCliente = '';
+        id = '';
 
     frmCliente.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -68,13 +67,13 @@
     });
     frmCliente.addEventListener('reset', (e) => {
         e.preventDefault();
-        limpiarFormulario();
+        limpiarCliente();
     });
 
 
     function modificarCliente(data, event) {
         event.preventDefault();
-        idCliente = data.idCliente;
+        id = data.id;
         accion = "modificar";
 
         txtCodigoCliente.value = data.codigo;
@@ -83,6 +82,8 @@
         txtTelefonoCliente.value = data.telefono;
         txtEmailCliente.value = data.email;
         cboTipoPersona.value = data.tipo;
+
+        alertify.success("Datos de clientes mostrardos con exito.");
     }
 
     async function guardarClientes() {
@@ -95,7 +96,7 @@
             email: txtEmailCliente.value,
             tipo: cboTipoPersona.value,
             accion,
-            idCliente
+            id
         };
         let response = await fetch('guardar_cliente/', {
             method: 'POST',
@@ -105,15 +106,16 @@
             body: JSON.stringify(datos)
         }), respuesta = await response.json();
         if (respuesta.msg != "ok") {
-            alert("Error: " + respuesta.msg);
+            alertify.error(`Error al guardar clientes ${respuesta.msg}`);
             return;
         }
         obtenerClientes();
-        limpiarFormulario();
+        limpiarCliente();
+        alertify.success('Cliente guardado con exito.');
     }
-    function limpiarFormulario() {
+    function limpiarCliente() {
         accion = 'nuevo';
-        idCliente = '';
+        id = '';
         txtCodigoCliente.value = '';
         txtNombreCliente.value = '';
         txtDireccionCliente.value = '';

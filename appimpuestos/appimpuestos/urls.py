@@ -1,26 +1,17 @@
-"""
-URL configuration for appimpuestos project.
-
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/6.1/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
-"""
 from django.contrib import admin
 from django.urls import path
-from clientes.views import hola_mundo ,SaludoNombre
-from clientes.views import index
+from clientes.views import hola_mundo, saludoNombre, index, vistas, guardar_cliente, busqueda_clientes
+from productos.views import guardar_producto, busqueda_productos
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('saludo/', hola_mundo),
-    path('saludo/<str:nombre>/<str:edad>/',SaludoNombre),
+    path('saludo/<str:nombre>/<int:edad>', saludoNombre),
     path('', index),
+    path('vistas/<str:form>/', vistas),
+    path('guardar_cliente/', guardar_cliente),
+    path('busqueda_clientes/', busqueda_clientes),
+    path('guardar_producto/', guardar_producto),
+    path('busqueda_productos/', busqueda_productos),
+    
 ]
